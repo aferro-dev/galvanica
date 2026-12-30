@@ -1,0 +1,10 @@
+{
+  "name": "Galvanica",
+  "short_name": "Galvanica",
+  "orientation": "any",
+  "display": "standalone",
+  "start_url": "/",
+  "theme_color": "#103737",
+  "background_color": "#f8faf9",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

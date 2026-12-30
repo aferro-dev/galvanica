@@ -1,0 +1,25 @@
+{
+  "name": "galvanica-backend",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "nodemon --exec ts-node -r tsconfig-paths/register src/index.ts",
+    "build": "tsc && tsc-alias"
+  },
+  "private": true,
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "nodemon": "^3.1.14"
+  },
+  "dependencies": {
+    "@o.z/ngspice-wasm": "0.0.0",
+    "@resvg/resvg-js": "^2.6.2",
+    "argon2": "^0.44.0",
+    "bullmq": "^6.9.1",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "ioredis": "^6.2.0",
+    "mongodb": "^7.1.0",
+    "openai": "^7.82.1"
+  }
+}

@@ -1,0 +1,1 @@
+export const HERTZ_PER_KILOHERTZ = 1000

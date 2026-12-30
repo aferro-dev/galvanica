@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+npm run precommit
+
+staged_files() {
+  git diff --cached --name-only --diff-filter=ACMR -z -- \
+    '*.js' '*.jsx' '*.mjs' '*.ts' '*.tsx' '*.json' '*.css' '*.md' '*.yml' '*.yaml' \
+    ':(exclude)apps/web/src/components/ui/**' ':(exclude)**/package-lock.json' ':(exclude)package-lock.json'
+}
+
+staged_files | xargs -0 -r sh -ec '
+  for file do
+    if ! git diff --quiet -- "$file"; then
+      echo "Cannot format partially staged file: $file" >&2
+      exit 1
+    fi
+  done
+' sh
+staged_files | xargs -0 -r ./node_modules/.bin/prettier --write --
+staged_files | xargs -0 -r git add --

@@ -1,0 +1,1 @@
+export { VerdictEnum } from "./verdictEnum"
